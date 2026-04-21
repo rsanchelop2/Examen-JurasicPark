@@ -1,0 +1,22 @@
+Listado de Plugins - 21/04/2026 13:02:19,12 
+========================================= 
+ 
+IntelliJ IDEA encontrado: IdeaIC2025.1 
+---------------------------------------- 
+frontend 
+gemini 
+github-copilot-intellij 
+intellij-export-to-zip 
+intellij-rainbow-brackets 
+Minecraft Development 
+plantuml-parser 
+plantuml4idea 
+visualizer_plugin 
+ 
+IntelliJ IDEA encontrado: IntelliJIdea2025.1 
+---------------------------------------- 
+No se encontró la carpeta de plugins en "C:\Users\rsanchelop2\AppData\Roaming\JetBrains\IntelliJIdea2025.1\plugins" 
+ 
+IntelliJ IDEA encontrado: IntelliJIdea2025.2 
+---------------------------------------- 
+frontend 

@@ -1,0 +1,153 @@
+@startuml
+class Tapejarido {
++ <<Create>> Tapejarido(String,String,int)
+# boolean huir(Dinosaurio)
++ Dinosaurio clone()
++ void volar()
+}
+
+abstract class Dinosaurio {
+# String nombre
+# String apelativo
+# int velocidad
+# List<Dinosaurio> ascendencia
++ <<Create>> Dinosaurio(String,String,int)
++ Dinosaurio interactuar(Dinosaurio)
+- Dinosaurio reproducir(Dinosaurio)
++ String nombreCompleto()
++ String toString()
++ int compareTo(Dinosaurio)
++ boolean equals(Object)
++ int hashCode()
++ {abstract}Dinosaurio clone()
++ int getVelocidad()
+}
+
+
+class Spinosaurus {
++ <<Create>> Spinosaurus(String,String,int)
+# boolean puedeCazar(Dinosaurio)
++ Dinosaurio clone()
++ void nadar()
+}
+
+class Triceratops {
++ <<Create>> Triceratops(String,String,int)
+# boolean huir(Dinosaurio)
++ void caminar()
++ Dinosaurio clone()
+}
+
+class TRex {
++ <<Create>> TRex(String,String,int)
+# boolean puedeCazar(Dinosaurio)
++ Dinosaurio clone()
++ void caminar()
+}
+
+abstract class Depredador {
++ <<Create>> Depredador(String,String,int)
+# {abstract}boolean puedeCazar(Dinosaurio)
++ Dinosaurio acechar(Dinosaurio)
++ Dinosaurio interactuar(Dinosaurio)
+}
+
+interface Acuatico {
+~ void nadar()
+}
+
+class ParqueApp {
+- {static} Parque parque
+- {static} Scanner scanner
++ {static} void main(String[])
+- {static} void listarDinosauriosPorVelocidad()
+- {static} void listarDinosauriosPorEspecie()
+- {static} void opcionInvalida()
+- {static} void salir()
+- {static} void simularDia()
+- {static} void listarDinosauriosPorNombre()
+- {static} void mostrarMenu()
+- {static} void poblarParque()
+- {static} void repoblarParque()
+}
+
+
+class Parque {
+- List<Dinosaurio> dinosaurios
+- {static} String[] NOMBRES
+- {static} String[] APELATIVOS
++ <<Create>> Parque()
++ List<Dinosaurio> getDinosaurios()
++ void listarDinosaurios()
++ void simularDia()
++ void repoblarParque(int)
++ void listarDinosauriosPorNombre()
++ void listarDinosauriosPorVelocidad()
++ void listarDinosauriosPorEspecie()
+}
+
+
+interface Terrestre {
+~ void caminar()
+}
+
+abstract class Herbivoro {
++ <<Create>> Herbivoro(String,String,int)
+# boolean huir(Dinosaurio)
++ Dinosaurio interactuar(Dinosaurio)
+}
+
+class Pterodactilo {
++ <<Create>> Pterodactilo(String,String,int)
+# boolean puedeCazar(Dinosaurio)
++ Dinosaurio clone()
++ void volar()
+}
+
+class ComparadorPorVelocidad {
++ int compare(Dinosaurio,Dinosaurio)
+}
+
+class ComparadorPorEspecie {
++ int compare(Dinosaurio,Dinosaurio)
+}
+
+interface Volador {
+~ void volar()
+}
+
+class Plesiosaurus {
++ <<Create>> Plesiosaurus(String,String,int)
+# boolean huir(Dinosaurio)
++ Dinosaurio clone()
++ void nadar()
+}
+
+
+Dinosaurio .right.|> Comparable
+
+Herbivoro <|-- Tapejarido
+Acuatico <|.. Spinosaurus
+Depredador <|-- Spinosaurus
+Herbivoro <|-- Triceratops
+Depredador <|-- TRex
+Dinosaurio <|-- Depredador
+Dinosaurio <|-- Herbivoro
+
+Depredador <|-- Pterodactilo
+Comparator <|.. ComparadorPorVelocidad
+Comparator <|.. ComparadorPorEspecie
+Acuatico <|.. Plesiosaurus
+Herbivoro <|-- Plesiosaurus
+
+Triceratops .down.|> Terrestre
+TRex .down.|> Terrestre
+Pterodactilo .down.|> Volador
+Tapejarido .down.|> Volador
+
+Parque o-right-> Dinosaurio
+ParqueApp --> Parque
+
+ComparadorPorVelocidad --> Dinosaurio
+ComparadorPorEspecie --> Dinosaurio
+@enduml
